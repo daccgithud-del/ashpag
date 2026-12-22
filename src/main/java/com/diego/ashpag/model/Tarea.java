@@ -1,17 +1,17 @@
 package com.diego.ashpag.model;
 
-import jakarta.persistence.Column; //* importa todas las anotaciones de JPA */
+import java.time.LocalDate; //* importa todas las anotaciones de JPA */
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
 import jakarta.persistence.PrePersist;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name="tareas")
@@ -63,16 +63,71 @@ public class Tarea {
     }
 
 
-    public Tarea(){
+    // public Tarea(){
 
         
         
+    // }
+    
+    public Long getId(){
+        return id;
     }
-    public String getTitulo(){
-            return titulo;
-        }
 
-        public void setTitulo(String titulo){
-            this.titulo=titulo;
-        }
+    public String getTitulo(){
+        return titulo;
+    }
+
+    public void setTitulo(String titulo){
+        this.titulo=titulo;
+    }
+
+    public String getDescripcion(){
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion){
+        this.descripcion=descripcion;
+    }
+
+    public String getCategoria(){
+        return categoria;
+    }
+
+    public void setCategoria(String categoria){
+        this.categoria=categoria;
+    }
+
+    public Prioridad getPrioridad(){
+        return prioridad;
+    }
+
+    public void setPrioridad(Prioridad prioridad){
+        this.prioridad=prioridad;
+    }
+
+    public LocalDate getFechaLimite(){
+        return fechaLimite;
+    }
+
+    public void setFechaLimite(LocalDate fechaLimite){
+        this.fechaLimite=fechaLimite;
+
+    }
+
+    public boolean isCompletada(){
+        return completada;
+    }
+
+    public void setCompletada(boolean completada){
+        this.completada=completada;
+    }
+
+    public LocalDateTime getFechaCreacion(){
+        return fechaCreacion;
+    }
+
+
+
+
+
 }
